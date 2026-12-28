@@ -1,0 +1,462 @@
+{
+  "version": "1.0.0",
+  "locale": "vi-VN",
+  "pillars": [
+    { "id": "hoi_tho", "name": "Hơi thở & Giọng bụng", "color": "#0EA5E9" },
+    { "id": "khau_hinh", "name": "Khẩu hình & Phát âm", "color": "#F59E0B" },
+    { "id": "cong_huong", "name": "Cộng hưởng & Âm sắc", "color": "#8B5CF6" },
+    { "id": "tram_bong", "name": "Trầm bổng & Thanh điệu", "color": "#EC4899" },
+    { "id": "toc_do_nhan_nha", "name": "Tốc độ & Nhấn nhá", "color": "#10B981" }
+  ],
+  "baselineAssessment": {
+    "breathExerciseId": "ex_hiss_15s",
+    "readingText": "Xin chào mọi người, / hôm nay tôi rất vui được chia sẻ một điều đơn giản // nhưng có thể thay đổi cách chúng ta giao tiếp mỗi ngày. // Giọng nói không chỉ để truyền đạt thông tin, / mà còn là cầu nối tạo nên niềm tin và sự gần gũi. // Khi biết kiểm soát hơi thở, / mở rõ khẩu hình / và ngắt nghỉ đúng nhịp, // từng lời nói ra sẽ trở nên ấm áp, / rõ ràng / và đầy sức thuyết phục.",
+    "wordCount": 78,
+    "emphasisWords": ["cầu nối", "ngắt nghỉ", "ấm áp", "thuyết phục"]
+  },
+  "exercises": [
+    {
+      "id": "ex_breath_426",
+      "title": "Thở bụng cơ bản (4-2-6)",
+      "pillar": "hoi_tho",
+      "type": "breathing_timer",
+      "difficulty": 1,
+      "durationSec": 96,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Kích hoạt cơ hoành, lấy hơi sâu vào đáy phổi mà không căng ngực vai.",
+      "steps": [
+        "Ngồi thẳng lưng hoặc đứng thoải mái, thả lỏng hoàn toàn hai vai và cổ.",
+        "Đặt một tay lên ngực, một tay lên bụng để cảm nhận.",
+        "Hít vào bằng mũi 4 giây sao cho tay trên bụng đẩy ra, tay trên ngực giữ yên.",
+        "Giữ hơi nhẹ nhàng 2 giây rồi thở ra đều qua miệng trong 6 giây."
+      ],
+      "commonMistakes": [
+        "Nhô vai và căng cứng lồng ngực khi hít vào.",
+        "Hóp bụng vào khi hít (thở ngực ngược)."
+      ],
+      "config": {
+        "inhaleSec": 4,
+        "holdSec": 2,
+        "exhaleSec": 6,
+        "cycles": 8
+      }
+    },
+    {
+      "id": "ex_smile_pout",
+      "title": "Khởi động cơ miệng Cười – Chu",
+      "pillar": "khau_hinh",
+      "type": "breathing_timer",
+      "difficulty": 1,
+      "durationSec": 60,
+      "sourceInspiration": "Trung Voice",
+      "goal": "Làm mềm cơ môi, má và hàm để khẩu hình linh hoạt, nhả chữ tròn vành.",
+      "steps": [
+        "Kéo căng khóe miệng cười tươi hết cỡ (như đang phát âm chữ I) trong 3 giây.",
+        "Chuyển sang chu tròn môi ra phía trước hết cỡ (như chữ U) trong 3 giây.",
+        "Lặp lại nhịp nhàng 10 lần liên tiếp, cảm nhận cơ má nóng dần lên."
+      ],
+      "commonMistakes": [
+        "Làm quá hời hợt, không kéo căng hết biên độ môi.",
+        "Cắn chặt hai hàm răng gây cứng khớp hàm."
+      ],
+      "config": {
+        "inhaleSec": 3,
+        "holdSec": 0,
+        "exhaleSec": 3,
+        "cycles": 10,
+        "customLabels": {
+          "inhale": "Cười tươi (I)",
+          "exhale": "Chu môi (U)"
+        }
+      }
+    },
+    {
+      "id": "ex_hiss_15s",
+      "title": "Xì hơi đều \"Sss\" (Cơ bản 15s)",
+      "pillar": "hoi_tho",
+      "type": "sustained_sound",
+      "difficulty": 1,
+      "durationSec": 60,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Kiểm soát luồng hơi bụng thoát ra mảnh, đều và liên tục ít nhất 15 giây.",
+      "steps": [
+        "Lấy 1 hơi bụng đầy, giữ vai thả lỏng.",
+        "Cắn nhẹ hai hàm răng, ép từ từ cơ bụng đẩy hơi qua khe răng tạo tiếng \"Sss\".",
+        "Giữ âm lượng ổn định trong vùng xanh trên đồng hồ đo đến khi hết hơi."
+      ],
+      "commonMistakes": [
+        "Xả hơi quá mạnh trong 3 giây đầu làm hụt hơi sớm.",
+        "Tiếng xì lúc to lúc nhỏ không đều."
+      ],
+      "config": {
+        "targetDurationSec": 15,
+        "minDbThreshold": -45,
+        "targetStabilityPct": 75,
+        "promptSound": "Sssssss...",
+        "reps": 3
+      }
+    },
+    {
+      "id": "ex_hiss_25s",
+      "title": "Xì hơi đều \"Sss\" (Nâng cao 25s)",
+      "pillar": "hoi_tho",
+      "type": "sustained_sound",
+      "difficulty": 3,
+      "durationSec": 90,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Nâng sức bền hơi thở lên 25 giây để nói câu dài không bị hụt hơi.",
+      "steps": [
+        "Lấy hơi sâu xuống bụng, tiết chế khe răng thật mảnh.",
+        "Đẩy tiếng \"Sss\" nhẹ nhưng sắc nét, duy trì đều suốt 25 giây.",
+        "Nghỉ 10 giây giữa mỗi lượt, không cố gồng cổ khi đã cạn hơi."
+      ],
+      "commonMistakes": [
+        "Gồng cứng cơ cổ ở 5 giây cuối.",
+        "Quên hít bù sâu trước lượt tiếp theo."
+      ],
+      "config": {
+        "targetDurationSec": 25,
+        "minDbThreshold": -45,
+        "targetStabilityPct": 80,
+        "promptSound": "Sssssss...",
+        "reps": 3
+      }
+    },
+    {
+      "id": "ex_count_one_breath",
+      "title": "Đếm số liền mạch một hơi",
+      "pillar": "hoi_tho",
+      "type": "sustained_sound",
+      "difficulty": 2,
+      "durationSec": 75,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Ứng dụng lực hơi bụng vào phát âm thực tế mà không lấy hơi ngắt quãng.",
+      "steps": [
+        "Lấy 1 hơi bụng đầy, mở khẩu hình rõ ràng.",
+        "Đếm đều đặn \"Một, hai, ba, bốn...\" với âm lượng rõ, không đọc vội.",
+        "Dừng ngay khi cảm thấy hết hơi bụng, không rặn giọng từ cổ."
+      ],
+      "commonMistakes": [
+        "Đếm quá nhanh để ăn gian số lượng dẫn đến dính chữ.",
+        "Âm lượng nhỏ dần ở các số cuối."
+      ],
+      "config": {
+        "targetDurationSec": 20,
+        "minDbThreshold": -40,
+        "targetStabilityPct": 70,
+        "promptSound": "1, 2, 3, 4, 5...",
+        "reps": 2
+      }
+    },
+    {
+      "id": "ex_five_vowels",
+      "title": "Mở khẩu hình 5 nguyên âm chuẩn",
+      "pillar": "khau_hinh",
+      "type": "sustained_sound",
+      "difficulty": 1,
+      "durationSec": 90,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Mở rộng vòm họng và hàm để âm thanh vang, sáng, không bị bí chữ.",
+      "steps": [
+        "Đọc lần lượt từng nguyên âm: A – O – E – I – U.",
+        "Mở hàm rộng tự nhiên với A và O; kéo khóe miệng với E và I; chu tròn với U.",
+        "Giữ mỗi nguyên âm rõ và vang trong khoảng 2–3 giây trên một luồng hơi chắc."
+      ],
+      "commonMistakes": [
+        "Hàm mở quá hẹp khiến giọng bị ồm hoặc nuốt âm.",
+        "Đẩy giọng lên mũi quá nhiều."
+      ],
+      "config": {
+        "targetDurationSec": 12,
+        "minDbThreshold": -38,
+        "targetStabilityPct": 75,
+        "promptSound": "A — O — E — I — U",
+        "reps": 3
+      }
+    },
+    {
+      "id": "ex_humming_resonance",
+      "title": "Ngân âm \"Mmmm\" tạo độ vang",
+      "pillar": "cong_huong",
+      "type": "sustained_sound",
+      "difficulty": 1,
+      "durationSec": 75,
+      "sourceInspiration": "Quốc tế & Trung Voice",
+      "goal": "Làm ấm dây thanh quản và cảm nhận vị trí cộng hưởng giọng ấm tự nhiên.",
+      "steps": [
+        "Khép nhẹ hai môi, thả lỏng hàm dưới sao cho hai hàm răng hơi tách nhau.",
+        "Đẩy hơi bụng ngân âm \"Mmmm\" ở cao độ nói chuyện thoải mái nhất.",
+        "Đặt nhẹ đầu ngón tay lên môi/sống mũi để cảm nhận độ rung nhẹ lan tỏa."
+      ],
+      "commonMistakes": [
+        "Cắn chặt răng hoặc ép cổ họng làm âm bị nghẹt.",
+        "Ngân ở cao độ quá cao so với giọng nói tự nhiên."
+      ],
+      "config": {
+        "targetDurationSec": 10,
+        "minDbThreshold": -42,
+        "targetStabilityPct": 82,
+        "promptSound": "Mmmmmmmm...",
+        "reps": 4
+      }
+    },
+    {
+      "id": "ex_airy_soft_start",
+      "title": "Thả hơi gió làm mềm đầu câu",
+      "pillar": "cong_huong",
+      "type": "reading_karaoke",
+      "difficulty": 2,
+      "durationSec": 90,
+      "sourceInspiration": "Trung Voice",
+      "goal": "Loại bỏ cảm giác giọng bị gắt, cứng khi mở lời bằng kỹ thuật cười hé và thả nhẹ hơi gió.",
+      "steps": [
+        "Mở miệng cười hé nhẹ trước khi cất tiếng.",
+        "Khi bắt đầu mỗi câu, thả nhẹ một chút hơi gió đi kèm chữ đầu tiên để giọng ấm và gần gũi.",
+        "Thu âm và nghe lại để cảm nhận sự khác biệt giữa nói cứng và nói mềm."
+      ],
+      "commonMistakes": [
+        "Thả quá nhiều hơi khiến câu nói bị yếu và thiếu rõ chữ.",
+        "Bỏ quên khẩu hình cười hé ở nửa sau đoạn văn."
+      ],
+      "config": {
+        "targetWpm": 135,
+        "enableRecording": true,
+        "scriptLines": [
+          { "text": "Chào anh chị, / cảm ơn anh chị đã dành thời gian có mặt hôm nay.", "emphasisWords": ["cảm ơn", "hôm nay"] },
+          { "text": "Thật sự rất vui // khi được lắng nghe những chia sẻ chân thành từ mọi người.", "emphasisWords": ["lắng nghe", "chân thành"] },
+          { "text": "Nếu có bất kỳ băn khoăn nào, / anh chị cứ thoải mái trao đổi nhé.", "emphasisWords": ["thoải mái"] }
+        ]
+      }
+    },
+    {
+      "id": "ex_pitch_hill",
+      "title": "Trò chơi Trầm Bổng: Đường đồi",
+      "pillar": "tram_bong",
+      "type": "pitch_glide",
+      "difficulty": 1,
+      "durationSec": 75,
+      "sourceInspiration": "Trung Voice & Vocal Image",
+      "goal": "Mở rộng biên độ cao độ giọng nói, khắc phục thói quen nói đều đều (monotone).",
+      "steps": [
+        "Bấm Bắt đầu và giữ âm \"Ô\" hoặc \"U\".",
+        "Trượt giọng êm ái từ thấp lên cao rồi hạ về thấp, cố gắng giữ chấm tròn giọng nói bám sát đường cong trên màn hình.",
+        "Giữ cổ họng thả lỏng, không rướn cằm khi lên cao."
+      ],
+      "commonMistakes": [
+        "Nhảy nốt đột ngột thay vì trượt mượt mà.",
+        "Gồng cổ khi lên đỉnh đồi."
+      ],
+      "config": {
+        "pattern": "hill",
+        "durationPerRepSec": 6,
+        "reps": 5,
+        "promptSound": "Ôôôôô..."
+      }
+    },
+    {
+      "id": "ex_pitch_wave",
+      "title": "Trò chơi Trầm Bổng: Sóng ngữ điệu",
+      "pillar": "tram_bong",
+      "type": "pitch_glide",
+      "difficulty": 2,
+      "durationSec": 90,
+      "sourceInspiration": "Trung Voice & Vocal Image",
+      "goal": "Luyện chuyển đổi cao độ lên xuống linh hoạt giống nhịp điệu khi kể chuyện và thuyết trình.",
+      "steps": [
+        "Phát âm \"A\" hoặc \"Ô\" liên tục theo hai đỉnh sóng lên – xuống – lên – xuống.",
+        "Điều tiết hơi bụng đều để âm thanh không bị ngắt ở đoạn chuyển hướng."
+      ],
+      "commonMistakes": [
+        "Đuối hơi ở đỉnh sóng thứ hai.",
+        "Biên độ lên xuống quá hẹp."
+      ],
+      "config": {
+        "pattern": "wave",
+        "durationPerRepSec": 8,
+        "reps": 4,
+        "promptSound": "Ô — A — Ô..."
+      }
+    },
+    {
+      "id": "ex_six_tones",
+      "title": "Chuẩn hóa 6 thanh điệu tiếng Việt",
+      "pillar": "tram_bong",
+      "type": "pitch_glide",
+      "difficulty": 2,
+      "durationSec": 90,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Phân biệt rõ cao độ và đường nét của 6 thanh (Ngang, Huyền, Sắc, Hỏi, Ngã, Nặng).",
+      "steps": [
+        "Đọc chậm từng chuỗi: Ma – Mà – Má – Mả – Mã – Mạ và La – Là – Lá – Lả – Lã – Lạ.",
+        "Chú ý dấu Hỏi hạ thấp rồi vòng nhẹ lên, dấu Ngã có độ gãy thanh quản rõ ràng.",
+        "Quan sát biểu đồ cao độ để thấy rõ đường nét thay đổi theo từng dấu."
+      ],
+      "commonMistakes": [
+        "Đọc lẫn dấu Hỏi thành dấu Ngã hoặc ngược lại.",
+        "Đọc quá nhanh làm mất độ ngân của thanh điệu."
+      ],
+      "config": {
+        "pattern": "steps_6_tones",
+        "durationPerRepSec": 8,
+        "reps": 4,
+        "promptSound": "Ma · Mà · Má · Mả · Mã · Mạ"
+      }
+    },
+    {
+      "id": "ex_ln_drill",
+      "title": "Trò chơi sửa ngọng L / N",
+      "pillar": "khau_hinh",
+      "type": "reading_karaoke",
+      "difficulty": 2,
+      "durationSec": 120,
+      "sourceInspiration": "Thalic Voice & Trung Voice",
+      "goal": "Phân biệt chính xác vị trí đầu lưỡi giữa phụ âm L và N trong giao tiếp nhanh.",
+      "steps": [
+        "Ghi nhớ: L đặt đầu lưỡi chạm nhẹ lợi trên rồi bật ra; N áp mặt lưỡi và đẩy hơi nhẹ qua mũi.",
+        "Đọc chậm từng câu líu lưỡi theo nhịp chạy, ưu tiên chuẩn xác trước khi tăng tốc.",
+        "Nghe lại bản ghi để tự phát hiện chữ nào còn bị lẫn."
+      ],
+      "commonMistakes": [
+        "Đọc vội theo phản xạ cũ làm đảo ngược L và N.",
+        "Không mở đủ khẩu hình ở các âm tiết liền kề."
+      ],
+      "config": {
+        "targetWpm": 120,
+        "enableRecording": true,
+        "scriptLines": [
+          { "text": "Lúa nếp là lúa nếp làng, / lúa lên lớp lớp lòng nàng lâng lâng.", "emphasisWords": ["Lúa nếp", "lớp lớp", "lâng lâng"] },
+          { "text": "Nồi đồng nấu ốc, / nồi đất nấu ếch, // ông nấu ốc nồi đồng, / tôi nấu ếch nồi đất.", "emphasisWords": ["nấu ốc", "nấu ếch"] },
+          { "text": "Lên núi lấy nước nấu nướng, / nối liền lối nhỏ lên làng.", "emphasisWords": ["Lên núi", "nấu nướng", "lối nhỏ"] }
+        ]
+      }
+    },
+    {
+      "id": "ex_consonants_chtr_sx",
+      "title": "Rõ chữ phụ âm Ch/Tr & S/X",
+      "pillar": "khau_hinh",
+      "type": "reading_karaoke",
+      "difficulty": 2,
+      "durationSec": 120,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Khắc phục lỗi nói dính chữ, nuốt phụ âm đầu và phụ âm cuối khi nói nhanh.",
+      "steps": [
+        "Đọc dứt khoát từng cụm từ, chú ý khép/mở môi rõ ở các phụ âm cuối (-m, -p, -t, -c).",
+        "Không đọc lướt các cặp từ dễ nhầm như Tr/Ch và S/X.",
+        "Thu âm và kiểm tra độ sắc nét của từng tiếng."
+      ],
+      "commonMistakes": [
+        "Nuốt âm cuối khiến câu nói nghe bị lè nhè.",
+        "Đọc quá nhanh vượt quá 160 từ/phút."
+      ],
+      "config": {
+        "targetWpm": 130,
+        "enableRecording": true,
+        "scriptLines": [
+          { "text": "Trời trong trắng trẻo, / chú chim chuyền cành tre trước sân trường.", "emphasisWords": ["Trời trong", "chuyền cành"] },
+          { "text": "Sáng sớm sương xuống xôn xao, / sóng xô xát bờ cát sạch sẽ.", "emphasisWords": ["Sáng sớm", "xôn xao", "sạch sẽ"] },
+          { "text": "Chất lượng chương trình / cần được chuẩn bị chỉn chu trước khi triển khai.", "emphasisWords": ["Chất lượng", "chỉn chu", "triển khai"] }
+        ]
+      }
+    },
+    {
+      "id": "ex_karaoke_pausing",
+      "title": "Đọc Karaoke: Ngắt nghỉ theo cụm ý",
+      "pillar": "toc_do_nhan_nha",
+      "type": "reading_karaoke",
+      "difficulty": 1,
+      "durationSec": 120,
+      "sourceInspiration": "Trung Voice",
+      "goal": "Làm chủ tốc độ nói chuẩn (135–155 WPM) và biết ngắt nghỉ đúng dấu `/` và `//`.",
+      "steps": [
+        "Đọc theo dòng chữ sáng lên trên màn hình.",
+        "Gặp dấu `/` thì nghỉ ngắn 0.3 giây (không cần lấy hơi); gặp `//` thì nghỉ 0.7 giây và lấy hơi bụng nhẹ.",
+        "Giữ tinh thần như đang trò chuyện trực tiếp với một người bạn."
+      ],
+      "commonMistakes": [
+        "Đọc liền tù tì bỏ qua dấu ngắt.",
+        "Lấy hơi ồn ào qua miệng ở giữa cụm từ."
+      ],
+      "config": {
+        "targetWpm": 140,
+        "enableRecording": true,
+        "scriptLines": [
+          { "text": "Bài học đầu tiên trong giao tiếp / là tôn trọng người nghe bằng sự chân thành.", "emphasisWords": ["tôn trọng", "chân thành"] },
+          { "text": "Khi bạn nói chậm lại một nhịp // và ngắt nghỉ rõ từng ý, / người đối diện sẽ dễ dàng nắm bắt thông điệp.", "emphasisWords": ["chậm lại", "ngắt nghỉ"] },
+          { "text": "Một giọng nói tốt không cần phải quá to, // mà cần đủ rõ, / đủ ấm / và đúng trọng tâm.", "emphasisWords": ["đủ rõ", "đủ ấm", "đúng trọng tâm"] }
+        ]
+      }
+    },
+    {
+      "id": "ex_three_emphasis",
+      "title": "Nhấn nhá 3 kiểu (Gieo nhịp – Dứt khoát – Kéo dài)",
+      "pillar": "toc_do_nhan_nha",
+      "type": "reading_karaoke",
+      "difficulty": 2,
+      "durationSec": 150,
+      "sourceInspiration": "Thalic Voice",
+      "goal": "Biết cách làm nổi bật từ khóa để lời nói có cảm xúc và sức thuyết phục cao.",
+      "steps": [
+        "Câu 1 (Gieo nhịp): Ngắt nhẹ 0.3 giây ngay trước từ in đậm rồi mới đọc.",
+        "Câu 2 (Dứt khoát): Đẩy lực hơi bụng mạnh và tăng âm lượng rõ rệt vào từ in đậm.",
+        "Câu 3 (Kéo dài): Kéo dài nguyên âm của từ in đậm hơn bình thường một nhịp để tạo chiều sâu."
+      ],
+      "commonMistakes": [
+        "Nhấn vào tất cả mọi từ khiến câu bị nặng nề.",
+        "Chỉ hét to làm giọng bị chói thay vì dùng lực hơi bụng."
+      ],
+      "config": {
+        "targetWpm": 135,
+        "enableRecording": true,
+        "scriptLines": [
+          { "text": "[Gieo nhịp] Điều tạo nên sự khác biệt trong buổi họp / chính là **sự chuẩn bị**.", "emphasisWords": ["sự chuẩn bị"], "pauseHint": "Nghỉ nhẹ trước 'sự chuẩn bị'" },
+          { "text": "[Dứt khoát] Chúng ta cần hành động **ngay hôm nay**, / không chờ đến tuần sau.", "emphasisWords": ["ngay hôm nay"], "pauseHint": "Tăng lực hơi bụng vào 'ngay hôm nay'" },
+          { "text": "[Kéo dài] Hành trình thay đổi giọng nói / đòi hỏi sự **kiên trì** qua từng ngày nhỏ.", "emphasisWords": ["kiên trì"], "pauseHint": "Kéo dài nhẹ chữ 'kiên trì'" }
+        ]
+      }
+    },
+    {
+      "id": "ex_impromptu_60s",
+      "title": "Nói tự do 60s không \"À, Ờ\"",
+      "pillar": "toc_do_nhan_nha",
+      "type": "reading_karaoke",
+      "difficulty": 3,
+      "durationSec": 90,
+      "sourceInspiration": "Thalic Voice & Orai",
+      "goal": "Thay thế thói quen dùng từ đệm (à, ừm, thì là) bằng khoảng lặng tự tin khi giao tiếp thực tế.",
+      "steps": [
+        "Đọc đề bài gợi ý trên màn hình và dành 10 giây gạch ra 3 ý chính trong đầu.",
+        "Bấm Thu âm và nói tự nhiên trong 60 giây. Khi chưa kịp nghĩ ý tiếp theo, hãy im lặng 1 giây thay vì nói \"à, ờ\".",
+        "Nghe lại bản thu và tự đánh dấu số lần xuất hiện từ đệm."
+      ],
+      "commonMistakes": [
+        "Sợ khoảng lặng nên cố kéo dài chữ cuối bằng tiếng \"ờ...\".",
+        "Nói quá nhanh vì hồi hộp."
+      ],
+      "config": {
+        "targetWpm": 140,
+        "enableRecording": true,
+        "isImpromptu": true,
+        "scriptLines": [
+          { "text": "Đề bài: Giới thiệu về công việc hiện tại của bạn và 1 điều bạn thích nhất ở công việc đó (60 giây).", "emphasisWords": ["công việc hiện tại", "1 điều bạn thích nhất"] },
+          { "text": "Gợi ý cấu trúc: Mở đầu (10s) -> 2 ý chính (35s) -> Kết lại ngắn gọn (15s).", "emphasisWords": ["Mở đầu", "2 ý chính", "Kết lại"] }
+        ]
+      }
+    }
+  ],
+  "roadmap14Days": [
+    { "day": 1, "theme": "Làm quen hơi bụng", "focusPillar": "hoi_tho", "warmupId": "ex_breath_426", "coreId": "ex_hiss_15s", "practiceId": "ex_karaoke_pausing", "dailyTip": "Luôn thả lỏng hai vai; để bụng phình ra tự nhiên khi hít vào." },
+    { "day": 2, "theme": "Mở khẩu hình cơ bản", "focusPillar": "khau_hinh", "warmupId": "ex_smile_pout", "coreId": "ex_five_vowels", "practiceId": "ex_karaoke_pausing", "dailyTip": "Mở hàm rõ hơn 20% so với thói quen cũ để âm thanh thoát ra sáng và tròn." },
+    { "day": 3, "theme": "Kéo dài luồng hơi", "focusPillar": "hoi_tho", "warmupId": "ex_breath_426", "coreId": "ex_count_one_breath", "practiceId": "ex_karaoke_pausing", "dailyTip": "Không đọc vội khi đếm số; giữ âm lượng đều từ số đầu đến số cuối." },
+    { "day": 4, "theme": "Tạo độ vang ấm", "focusPillar": "cong_huong", "warmupId": "ex_humming_resonance", "coreId": "ex_airy_soft_start", "practiceId": "ex_karaoke_pausing", "dailyTip": "Mỉm cười nhẹ trước khi mở lời sẽ làm giọng nghe thân thiện ngay lập tức." },
+    { "day": 5, "theme": "Khởi động trầm bổng", "focusPillar": "tram_bong", "warmupId": "ex_smile_pout", "coreId": "ex_pitch_hill", "practiceId": "ex_three_emphasis", "dailyTip": "Trượt giọng mềm mại như đi trên sườn đồi, giữ cổ hoàn toàn thả lỏng." },
+    { "day": 6, "theme": "Sửa ngọng L / N", "focusPillar": "khau_hinh", "warmupId": "ex_five_vowels", "coreId": "ex_ln_drill", "practiceId": "ex_karaoke_pausing", "dailyTip": "Đọc chậm và chuẩn vị trí lưỡi trước; tốc độ sẽ tự tăng khi quen cơ." },
+    { "day": 7, "theme": "Tổng kết Tuần 1", "focusPillar": "toc_do_nhan_nha", "warmupId": "ex_breath_426", "coreId": "ex_hiss_15s", "practiceId": "ex_impromptu_60s", "dailyTip": "Khi bí ý, im lặng 1 giây luôn chuyên nghiệp hơn tiếng 'à, ờ'." },
+    { "day": 8, "theme": "Chuẩn hóa 6 thanh điệu", "focusPillar": "tram_bong", "warmupId": "ex_humming_resonance", "coreId": "ex_six_tones", "practiceId": "ex_karaoke_pausing", "dailyTip": "Đọc rõ thanh Hỏi và Ngã giúp câu nói tiếng Việt giàu nhạc tính hơn hẳn." },
+    { "day": 9, "theme": "Kiểm soát tốc độ nói", "focusPillar": "toc_do_nhan_nha", "warmupId": "ex_breath_426", "coreId": "ex_count_one_breath", "practiceId": "ex_karaoke_pausing", "dailyTip": "Tốc độ vàng trong giao tiếp là 130–155 từ/phút, đủ để người nghe thấm ý." },
+    { "day": 10, "theme": "Nhấn nhá 3 kiểu", "focusPillar": "toc_do_nhan_nha", "warmupId": "ex_smile_pout", "coreId": "ex_pitch_wave", "practiceId": "ex_three_emphasis", "dailyTip": "Mỗi câu chỉ nên chọn 1–2 từ khóa đắt giá nhất để nhấn." },
+    { "day": 11, "theme": "Rõ chữ phụ âm Ch/Tr – S/X", "focusPillar": "khau_hinh", "warmupId": "ex_five_vowels", "coreId": "ex_consonants_chtr_sx", "practiceId": "ex_three_emphasis", "dailyTip": "Chú ý khép/mở môi rõ ở các âm cuối để không bị nuốt chữ." },
+    { "day": 12, "theme": "Giọng nói thuyết phục", "focusPillar": "cong_huong", "warmupId": "ex_humming_resonance", "coreId": "ex_airy_soft_start", "practiceId": "ex_three_emphasis", "dailyTip": "Kết hợp đầu câu mềm mại và từ khóa dứt khoát để tạo sức nặng." },
+    { "day": 13, "theme": "Phản xạ không từ đệm", "focusPillar": "hoi_tho", "warmupId": "ex_breath_426", "coreId": "ex_hiss_25s", "practiceId": "ex_impromptu_60s", "dailyTip": "Lấy hơi nhẹ ở mỗi dấu chấm câu để giữ bình tĩnh suốt 60 giây." },
+    { "day": 14, "theme": "Đánh giá sau 14 ngày", "focusPillar": "toc_do_nhan_nha", "warmupId": "ex_smile_pout", "coreId": "ex_count_one_breath", "practiceId": "ex_impromptu_60s", "dailyTip": "Mở Kho ghi âm nghe lại bản thu Ngày 1 để tự cảm nhận sự thay đổi của chính bạn!" }
+  ]
+}
