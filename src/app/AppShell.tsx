@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, BookOpen, Mic, TrendingUp, AudioWaveform, Sparkles } from 'lucide-react';
+import { Home, BookOpen, Mic, TrendingUp, AudioWaveform, Sparkles, Flame } from 'lucide-react';
 import type { MainTab } from './routes';
 
 interface AppShellProps {
@@ -26,6 +26,42 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => {
   return (
     <div className="min-h-screen bg-studio-bg text-slate-900 flex flex-col md:flex-row">
+      {/* Mobile Top Header (<768px) — Full parity with Desktop Sidebar */}
+      <header className="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-studio-border px-4 py-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))]">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onSelectTab('home')}
+            className="flex items-center gap-2.5 text-left min-w-0"
+          >
+            <div className="w-9 h-9 rounded-xl bg-studio-primary flex items-center justify-center text-white shadow-sm shrink-0">
+              <AudioWaveform className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-sm font-bold text-slate-900 leading-tight truncate">
+                ThanhÂm Studio
+              </h1>
+              <p className="text-[10px] text-slate-500 leading-tight">Luyện giọng giao tiếp</p>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+              <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+              <span>{streak}</span>
+            </div>
+            <button
+              type="button"
+              onClick={onStartBaseline}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-studio-primary border border-teal-200 active:scale-95 transition-transform"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Test 90s</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
       {/* Desktop Sidebar (240px) */}
       <aside className="hidden md:flex md:flex-col md:w-60 md:fixed md:inset-y-0 bg-white border-r border-studio-border z-30">
         <div className="px-5 py-5 flex items-center gap-3 border-b border-studio-border">
@@ -78,7 +114,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Main Content */}
       <main className="flex-1 md:pl-60 pb-24 md:pb-8">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-8">{children}</div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">{children}</div>
       </main>
 
       {/* Mobile Bottom Navigation (<768px) */}

@@ -130,7 +130,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       )}
 
-      {/* 14-day horizontal progress strip */}
+      {/* 14-day progress grid (7x2 on mobile so all 14 days are immediately visible, single row on desktop) */}
       <section aria-label="Tiến độ 14 ngày">
         <div className="flex items-center justify-between mb-2">
           <span className="text-xs font-semibold text-slate-500">
@@ -138,7 +138,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </span>
           <span className="text-xs text-slate-500">Ngày hiện tại: Ngày {currentDay}</span>
         </div>
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="grid grid-cols-7 gap-1.5 sm:gap-2 lg:grid-cols-[repeat(14,minmax(0,1fr))]">
           {ROADMAP_14_DAYS.map((d) => {
             const isSelected = d.day === selectedDay;
             const isCompleted = completedDays.includes(d.day);
@@ -148,9 +148,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={d.day}
                 type="button"
                 onClick={() => setSelectedDay(d.day)}
-                className={`shrink-0 w-11 h-11 rounded-2xl flex flex-col items-center justify-center border text-xs font-bold transition-all ${
+                className={`h-11 rounded-xl sm:rounded-2xl flex flex-col items-center justify-center border text-xs font-bold transition-all ${
                   isSelected
-                    ? 'bg-studio-primary text-white border-studio-primary shadow-sm scale-105'
+                    ? 'bg-studio-primary text-white border-studio-primary shadow-sm scale-[1.03]'
                     : isCompleted
                     ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     : isCurrent
@@ -248,8 +248,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </Card>
 
-      {/* Baseline Assessment Shortcut Card */}
-      {shouldHighlightBaseline && (
+      {/* Baseline Assessment Card (always accessible on mobile & desktop) */}
+      {shouldHighlightBaseline ? (
         <Card className="bg-gradient-to-r from-teal-700 to-teal-600 text-white border-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
@@ -277,6 +277,26 @@ export const HomePage: React.FC<HomePageProps> = ({
             </Button>
           </div>
         </Card>
+      ) : (
+        baseline && (
+          <Card padding="sm" className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-teal-50 text-studio-primary flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-slate-900">Hồ sơ giọng Ngày 1</p>
+                <p className="text-[11px] text-slate-500">
+                  Hơi: {baseline.breathDurationSec}s · Tốc độ: {baseline.estimatedWpm} WPM
+                  {baseline.avgPitchHz ? ` · ${baseline.avgPitchHz} Hz` : ''}
+                </p>
+              </div>
+            </div>
+            <Button variant="secondary" size="sm" onClick={onStartBaseline}>
+              Test lại (90s)
+            </Button>
+          </Card>
+        )
       )}
     </div>
   );

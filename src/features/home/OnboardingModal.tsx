@@ -18,8 +18,8 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onComplete }) 
   const [selectedGoal, setSelectedGoal] = useState<UserGoalId>('strong_breath');
 
   return (
-    <div className="fixed inset-0 z-50 bg-studio-bg overflow-y-auto flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-white border border-studio-border rounded-3xl shadow-lg p-6 sm:p-8 space-y-6">
+    <div className="fixed inset-0 z-50 bg-studio-bg overflow-y-auto p-4 py-6 flex flex-col">
+      <div className="w-full max-w-lg mx-auto my-auto bg-white border border-studio-border rounded-3xl shadow-lg p-5 sm:p-8 space-y-5">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-studio-primary text-white flex items-center justify-center shadow-sm">
             <AudioWaveform className="w-6 h-6" />
