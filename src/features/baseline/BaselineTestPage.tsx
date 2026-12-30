@@ -10,8 +10,10 @@ import {
   Wind,
   Sparkles,
   Loader2,
+  Volume2,
 } from 'lucide-react';
 import { AudioEngine, classifyMicError, computeStabilityPct, type MicErrorInfo } from '../../core/audio/AudioEngine';
+import { playHissDemo, stopDemoAudio } from '../../core/audio/demoSynth';
 import { VoiceRecorder, type RecordingResult } from '../../core/audio/recorder';
 import { saveRecording } from '../../core/storage/audioVault';
 import { useProgressStore } from '../../core/storage/progressStore';
@@ -85,6 +87,7 @@ function renderBaselineText(text: string, emphasisWords: string[]): React.ReactN
 export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) => {
   const [step, setStep] = useState<BaselineStep>('intro');
   const [isRecording, setIsRecording] = useState(false);
+  const [isPlayingDemo, setIsPlayingDemo] = useState(false);
   const [isRequestingMic, setIsRequestingMic] = useState(false);
   const [micError, setMicError] = useState<MicErrorInfo | null>(null);
   const [isFallback, setIsFallback] = useState(false);
@@ -115,6 +118,8 @@ export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) =>
   const saveBaseline = useProgressStore((s) => s.saveBaseline);
 
   const stopAudioHard = useCallback(() => {
+    stopDemoAudio();
+    setIsPlayingDemo(false);
     if (recorderRef.current) {
       recorderRef.current.cancel();
       recorderRef.current = null;
@@ -477,9 +482,57 @@ export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) =>
               <div className="space-y-1">
                 <Badge color="#0EA5E9">Bước 1 / 2 · Sức bền hơi thở</Badge>
                 <h2 className="text-xl font-bold text-slate-900 pt-1">Xì hơi đều "Ssssss..."</h2>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Hít sâu xuống bụng, cắn nhẹ 2 hàm răng và xì luồng hơi thật mảnh, đều cho đến khi hết hơi.
-                </p>
+              </div>
+
+              {/* Clear step-by-step instructions + Hiss audio sample */}
+              <div className="text-left rounded-2xl bg-teal-50/70 border border-teal-200/80 p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wide text-teal-800">
+                    Cách làm đúng:
+                  </span>
+                  {!isRecording && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (isPlayingDemo) {
+                          stopDemoAudio();
+                          setIsPlayingDemo(false);
+                        } else {
+                          setIsPlayingDemo(true);
+                          playHissDemo(4, () => setIsPlayingDemo(false));
+                        }
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border ${
+                        isPlayingDemo
+                          ? 'bg-studio-primary text-white border-studio-primary'
+                          : 'bg-white text-studio-primary border-teal-300'
+                      }`}
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>{isPlayingDemo ? 'Đang phát mẫu (Dừng)' : 'Nghe mẫu tiếng "Sss"'}</span>
+                    </button>
+                  )}
+                </div>
+                <ol className="space-y-1.5 text-xs sm:text-sm text-slate-800">
+                  <li className="flex items-start gap-2">
+                    <span className="w-5 h-5 rounded-full bg-studio-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      1
+                    </span>
+                    <span>Bấm nút <strong>Bắt đầu đo hơi</strong> bên dưới, sau đó hít 1 hơi sâu xuống bụng (vai thả lỏng).</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-5 h-5 rounded-full bg-studio-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      2
+                    </span>
+                    <span>Cắn nhẹ hai hàm răng, ép bụng đẩy hơi mảnh qua khe răng tạo tiếng <strong>"Ssssss..."</strong> đều nhất có thể.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-5 h-5 rounded-full bg-studio-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      3
+                    </span>
+                    <span>Khi cạn hơi thì bấm nút đỏ <strong>Hết hơi · Sang Bước 2</strong>.</span>
+                  </li>
+                </ol>
               </div>
 
               <div className="py-2">
@@ -530,6 +583,10 @@ export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) =>
                 >
                   0.0s
                 </span>
+              </div>
+
+              <div className="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5 text-xs sm:text-sm text-teal-950 leading-relaxed">
+                <strong>Hướng dẫn:</strong> Bấm <strong>Bắt đầu đọc & thu âm</strong>, sau đó đọc tự nhiên đoạn văn bên dưới. Gặp dấu <strong>/</strong> nghỉ ngắn, gặp <strong>//</strong> lấy hơi nhẹ, và nhấn rõ vào các chữ <strong>in đậm</strong>. Đọc xong bấm nút đỏ để lưu.
               </div>
 
               <p className="text-[20px] sm:text-[22px] leading-[1.7] font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-5">

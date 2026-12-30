@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   HelpCircle,
@@ -9,12 +9,20 @@ import {
   Loader2,
   CheckCircle,
   AlertCircle,
+  Volume2,
+  BookOpen,
 } from 'lucide-react';
 import { Button } from '../../shared/Button';
 import { Modal } from '../../shared/Modal';
 import { Badge } from '../../shared/Badge';
 import { getExerciseById, getPillarById } from '../../data/seedData';
 import { useProgressStore } from '../../core/storage/progressStore';
+import {
+  playHissDemo,
+  playHumDemo,
+  playPitchGlideDemo,
+  stopDemoAudio,
+} from '../../core/audio/demoSynth';
 import type {
   BreathingConfig,
   PitchGlideConfig,
@@ -45,9 +53,18 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
   onExit,
 }) => {
   const [showGuide, setShowGuide] = useState(false);
+  const [isPlayingDemo, setIsPlayingDemo] = useState(false);
   const exercise = getExerciseById(exerciseIds[currentIndex] ?? '');
   const pillar = exercise ? getPillarById(exercise.pillar) : undefined;
   const basePitchHz = useProgressStore((s) => s.basePitchHz);
+
+  useEffect(() => {
+    stopDemoAudio();
+    setIsPlayingDemo(false);
+    return () => {
+      stopDemoAudio();
+    };
+  }, [exercise?.id]);
 
   const {
     roomState,
@@ -83,8 +100,41 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
   }
 
   const handleExit = () => {
+    stopDemoAudio();
     stopAudioHard();
     onExit();
+  };
+
+  const canPlayAudioDemo =
+    exercise.id === 'ex_hiss_15s' ||
+    exercise.id === 'ex_hiss_25s' ||
+    exercise.id === 'ex_humming_resonance' ||
+    exercise.type === 'pitch_glide';
+
+  const handleToggleDemo = () => {
+    if (isPlayingDemo) {
+      stopDemoAudio();
+      setIsPlayingDemo(false);
+      return;
+    }
+    setIsPlayingDemo(true);
+    const onDone = () => setIsPlayingDemo(false);
+    if (exercise.id === 'ex_hiss_15s' || exercise.id === 'ex_hiss_25s') {
+      playHissDemo(4, onDone);
+    } else if (exercise.id === 'ex_humming_resonance') {
+      playHumDemo(basePitchHz, 3.5, onDone);
+    } else if (exercise.type === 'pitch_glide') {
+      const cfg = exercise.config as PitchGlideConfig;
+      playPitchGlideDemo(cfg.pattern, basePitchHz, 4.5, onDone);
+    } else {
+      setIsPlayingDemo(false);
+    }
+  };
+
+  const handleStartSession = () => {
+    stopDemoAudio();
+    setIsPlayingDemo(false);
+    void startSession();
   };
 
   const hasNextExercise = currentIndex + 1 < exerciseIds.length;
@@ -197,12 +247,72 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
 
           {/* Idle / Active Stage by ExerciseType */}
           {(roomState === 'idle' || roomState === 'active') && (
-            <div className="bg-white border border-studio-border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="bg-white border border-studio-border rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+              {/* Inline Step-by-Step Guide visible immediately in idle state */}
               {roomState === 'idle' && (
-                <p className="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 leading-relaxed">
-                  <strong className="text-slate-900">Mục tiêu: </strong>
-                  {exercise.goal}
-                </p>
+                <div className="rounded-2xl bg-teal-50/70 border border-teal-200/80 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-teal-800">
+                      <BookOpen className="w-4 h-4 text-studio-primary" />
+                      <span>Hướng dẫn cách tập</span>
+                    </div>
+                    {canPlayAudioDemo && (
+                      <button
+                        type="button"
+                        onClick={handleToggleDemo}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                          isPlayingDemo
+                            ? 'bg-studio-primary text-white border-studio-primary'
+                            : 'bg-white text-studio-primary border-teal-300 hover:bg-teal-50'
+                        }`}
+                      >
+                        <Volume2 className="w-3.5 h-3.5" />
+                        <span>{isPlayingDemo ? 'Đang phát mẫu (Dừng)' : 'Nghe âm mẫu'}</span>
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-teal-950 font-medium leading-relaxed">
+                    {exercise.goal}
+                  </p>
+
+                  <ol className="space-y-1.5 text-xs sm:text-sm text-slate-800">
+                    {exercise.steps.map((stepText, idx) => (
+                      <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                        <span className="w-5 h-5 rounded-full bg-studio-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <span>{stepText}</span>
+                      </li>
+                    ))}
+                  </ol>
+
+                  {exercise.commonMistakes.length > 0 && (
+                    <div className="pt-2 border-t border-teal-200/70 text-xs text-amber-800 flex items-start gap-1.5">
+                      <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Lưu ý tránh:</strong> {exercise.commonMistakes[0]}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Compact reminder strip while actively recording/practicing */}
+              {roomState === 'active' && (
+                <div className="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 flex items-start justify-between gap-2 text-xs text-slate-700">
+                  <p className="leading-relaxed">
+                    <strong className="text-studio-primary">Đang tập: </strong>
+                    {exercise.steps[1] ?? exercise.steps[0]}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShowGuide(true)}
+                    className="shrink-0 font-semibold text-studio-primary underline"
+                  >
+                    Xem đủ
+                  </button>
+                </div>
               )}
 
               {exercise.type === 'breathing_timer' && (
@@ -258,7 +368,7 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
             {roomState === 'idle' ? (
               <button
                 type="button"
-                onClick={startSession}
+                onClick={handleStartSession}
                 className="w-16 h-16 rounded-full bg-studio-primary hover:bg-studio-primary-hover text-white shadow-lg shadow-teal-700/25 flex items-center justify-center transition-transform active:scale-95"
                 aria-label="Bắt đầu luyện tập"
               >
