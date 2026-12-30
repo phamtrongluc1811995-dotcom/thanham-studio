@@ -36,6 +36,10 @@ import { PitchCurveCanvas } from './components/PitchCurveCanvas';
 import { KaraokeReader } from './components/KaraokeReader';
 import { AudioPlayerCard } from './components/AudioPlayerCard';
 import { SessionSummary } from './components/SessionSummary';
+import {
+  ExerciseIllustration,
+  resolveIllustrationKind,
+} from './components/ExerciseIllustration';
 
 interface PracticeRoomPageProps {
   exerciseIds: string[];
@@ -276,6 +280,10 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
                     {exercise.goal}
                   </p>
 
+                  <ExerciseIllustration
+                    kind={resolveIllustrationKind(exercise.id, exercise.type)}
+                  />
+
                   <ol className="space-y-1.5 text-xs sm:text-sm text-slate-800">
                     {exercise.steps.map((stepText, idx) => (
                       <li key={idx} className="flex items-start gap-2 leading-relaxed">
@@ -401,6 +409,9 @@ export const PracticeRoomPage: React.FC<PracticeRoomPageProps> = ({
       {/* Exercise Instructions Drawer/Modal */}
       <Modal isOpen={showGuide} onClose={() => setShowGuide(false)} title="Hướng dẫn bài tập">
         <div className="space-y-4">
+          <ExerciseIllustration
+            kind={resolveIllustrationKind(exercise.id, exercise.type)}
+          />
           <p className="text-sm text-slate-700 leading-relaxed">{exercise.goal}</p>
 
           <div>

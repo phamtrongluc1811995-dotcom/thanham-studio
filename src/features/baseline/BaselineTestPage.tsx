@@ -28,6 +28,7 @@ import { Button } from '../../shared/Button';
 import { Card } from '../../shared/Card';
 import { Badge } from '../../shared/Badge';
 import { AudioPlayerCard } from '../practice/components/AudioPlayerCard';
+import { ExerciseIllustration } from '../practice/components/ExerciseIllustration';
 
 interface BaselineTestPageProps {
   onExit: () => void;
@@ -513,6 +514,7 @@ export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) =>
                     </button>
                   )}
                 </div>
+                <ExerciseIllustration kind="hiss_teeth" />
                 <ol className="space-y-1.5 text-xs sm:text-sm text-slate-800">
                   <li className="flex items-start gap-2">
                     <span className="w-5 h-5 rounded-full bg-studio-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -585,8 +587,11 @@ export const BaselineTestPage: React.FC<BaselineTestPageProps> = ({ onExit }) =>
                 </span>
               </div>
 
-              <div className="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5 text-xs sm:text-sm text-teal-950 leading-relaxed">
-                <strong>Hướng dẫn:</strong> Bấm <strong>Bắt đầu đọc & thu âm</strong>, sau đó đọc tự nhiên đoạn văn bên dưới. Gặp dấu <strong>/</strong> nghỉ ngắn, gặp <strong>//</strong> lấy hơi nhẹ, và nhấn rõ vào các chữ <strong>in đậm</strong>. Đọc xong bấm nút đỏ để lưu.
+              <div className="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5 text-xs sm:text-sm text-teal-950 leading-relaxed space-y-3">
+                <p>
+                  <strong>Hướng dẫn:</strong> Bấm <strong>Bắt đầu đọc & thu âm</strong>, sau đó đọc tự nhiên đoạn văn bên dưới. Gặp dấu <strong>/</strong> nghỉ ngắn, gặp <strong>//</strong> lấy hơi nhẹ, và nhấn rõ vào các chữ <strong>in đậm</strong>. Đọc xong bấm nút đỏ để lưu.
+                </p>
+                <ExerciseIllustration kind="karaoke_pausing" />
               </div>
 
               <p className="text-[20px] sm:text-[22px] leading-[1.7] font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-2xl p-5">
