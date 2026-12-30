@@ -1,6 +1,7 @@
-import React, { useMemo } from 'react';
-import { Flame, Clock, Award, CalendarCheck, TrendingUp } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { Flame, Clock, Award, CalendarCheck, TrendingUp, Download, Upload } from 'lucide-react';
 import { Card } from '../../shared/Card';
+import { Button } from '../../shared/Button';
 import { useProgressStore } from '../../core/storage/progressStore';
 import { EXERCISES, PILLARS } from '../../data/seedData';
 
@@ -103,8 +104,43 @@ const SimpleLineChart: React.FC<{
 };
 
 export const ProgressPage: React.FC = () => {
-  const { streak, totalPracticeSec, completedDays, bestScores, history, baseline } =
-    useProgressStore();
+  const {
+    streak,
+    totalPracticeSec,
+    completedDays,
+    bestScores,
+    history,
+    baseline,
+    exportProgressJson,
+    importProgressJson,
+  } = useProgressStore();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [backupMessage, setBackupMessage] = useState<string | null>(null);
+
+  const handleExport = () => {
+    const json = exportProgressJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `thanham-studio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupMessage('Đã tải file sao lưu tiến độ về máy!');
+  };
+
+  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    const ok = importProgressJson(text);
+    setBackupMessage(
+      ok
+        ? 'Khôi phục tiến độ thành công!'
+        : 'File sao lưu không hợp lệ. Vui lòng chọn đúng file JSON của ThanhÂm Studio.'
+    );
+    e.target.value = '';
+  };
 
   const avgScore = useMemo(() => {
     if (history.length === 0) return 0;
@@ -250,6 +286,35 @@ export const ProgressPage: React.FC = () => {
             );
           })}
         </div>
+      </Card>
+
+      {/* Backup & Device Transfer */}
+      <Card padding="lg" className="space-y-3">
+        <h3 className="text-base font-bold text-slate-900">Sao lưu & Chuyển tiến độ</h3>
+        <p className="text-xs text-slate-500 leading-relaxed">
+          Tiến độ được tự động lưu trên trình duyệt của thiết bị này (kèm sao lưu dự phòng trong
+          IndexedDB). Bạn có thể xuất file JSON để chuyển tiến độ giữa máy tính và điện thoại.
+        </p>
+        <div className="flex flex-wrap gap-2.5 pt-1">
+          <Button variant="secondary" size="sm" onClick={handleExport}>
+            <Download className="w-4 h-4" />
+            <span>Tải file sao lưu</span>
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
+            <Upload className="w-4 h-4" />
+            <span>Khôi phục từ file</span>
+          </Button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json"
+            onChange={handleImportFile}
+            className="hidden"
+          />
+        </div>
+        {backupMessage && (
+          <p className="text-xs font-semibold text-studio-primary pt-1">{backupMessage}</p>
+        )}
       </Card>
     </div>
   );

@@ -8,6 +8,7 @@ import type {
   UserGoalId,
 } from '../types/voice';
 import { getDayPlan } from '../../data/seedData';
+import { loadProgressBackup, saveProgressBackup } from './audioVault';
 
 function getTodayDateKey(): string {
   const now = new Date();
@@ -26,7 +27,7 @@ function getYesterdayDateKey(): string {
   return `${y}-${m}-${d}`;
 }
 
-export interface ProgressState {
+export interface ProgressData {
   hasCompletedOnboarding: boolean;
   userGoal: UserGoalId | null;
   currentDay: number; // 1 .. 14
@@ -43,7 +44,9 @@ export interface ProgressState {
   basePitchHz: number; // calibrated or default 150Hz
   baseline: BaselineSummary | null;
   history: SessionHistoryEntry[];
+}
 
+export interface ProgressState extends ProgressData {
   completeOnboarding: (goal: UserGoalId) => void;
   setSelectedDay: (day: number) => void;
   setBasePitchHz: (hz: number) => void;
@@ -54,63 +57,97 @@ export interface ProgressState {
     metrics: SessionMetrics;
     dayNumber?: number;
   }) => void;
+  hydrateFromBackup: () => Promise<void>;
+  exportProgressJson: () => string;
+  importProgressJson: (rawJson: string) => boolean;
   resetProgress: () => void;
 }
 
-const initialData = {
+const initialData: ProgressData = {
   hasCompletedOnboarding: false,
-  userGoal: null as UserGoalId | null,
+  userGoal: null,
   currentDay: 1,
   selectedDay: 1,
-  completedDays: [] as number[],
-  completedDaySteps: {} as Record<number, string[]>,
-  bestScores: {} as Record<string, number>,
+  completedDays: [],
+  completedDaySteps: {},
+  bestScores: {},
   streak: 0,
-  lastPracticeDate: null as string | null,
+  lastPracticeDate: null,
   totalPracticeSec: 0,
   todayPracticeDate: getTodayDateKey(),
   todayPracticeSec: 0,
-  vocalSafetyDismissedDate: null as string | null,
+  vocalSafetyDismissedDate: null,
   basePitchHz: 150,
-  baseline: null as BaselineSummary | null,
-  history: [] as SessionHistoryEntry[],
+  baseline: null,
+  history: [],
 };
+
+function extractPersistableData(state: ProgressState): ProgressData {
+  return {
+    hasCompletedOnboarding: state.hasCompletedOnboarding,
+    userGoal: state.userGoal,
+    currentDay: state.currentDay,
+    selectedDay: state.selectedDay,
+    completedDays: state.completedDays,
+    completedDaySteps: state.completedDaySteps,
+    bestScores: state.bestScores,
+    streak: state.streak,
+    lastPracticeDate: state.lastPracticeDate,
+    totalPracticeSec: state.totalPracticeSec,
+    todayPracticeDate: state.todayPracticeDate,
+    todayPracticeSec: state.todayPracticeSec,
+    vocalSafetyDismissedDate: state.vocalSafetyDismissedDate,
+    basePitchHz: state.basePitchHz,
+    baseline: state.baseline,
+    history: state.history,
+  };
+}
 
 export const useProgressStore = create<ProgressState>()(
   persist(
     (set, get) => ({
       ...initialData,
 
-      completeOnboarding: (goal) =>
+      completeOnboarding: (goal) => {
         set({
           hasCompletedOnboarding: true,
           userGoal: goal,
-        }),
+        });
+        void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
+      },
 
-      setSelectedDay: (day) =>
+      setSelectedDay: (day) => {
         set({
           selectedDay: Math.max(1, Math.min(14, day)),
-        }),
+        });
+        void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
+      },
 
       setBasePitchHz: (hz) => {
         if (hz >= 75 && hz <= 400) {
           set({ basePitchHz: Math.round(hz) });
+          void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
         }
       },
 
-      saveBaseline: (summary) =>
+      saveBaseline: (summary) => {
         set((state) => ({
+          hasCompletedOnboarding: true,
           baseline: summary,
           basePitchHz:
             summary.avgPitchHz && summary.avgPitchHz >= 75 && summary.avgPitchHz <= 400
               ? Math.round(summary.avgPitchHz)
               : state.basePitchHz,
-        })),
+        }));
+        void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
+      },
 
-      dismissVocalSafetyForToday: () =>
+      dismissVocalSafetyForToday: () => {
         set({
           vocalSafetyDismissedDate: getTodayDateKey(),
-        }),
+        });
+        void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
+      },
 
       recordSession: ({ exercise, metrics, dayNumber }) => {
         const state = get();
@@ -143,6 +180,7 @@ export const useProgressStore = create<ProgressState>()(
         const nextCompletedDaySteps = { ...state.completedDaySteps };
         let nextCompletedDays = [...state.completedDays];
         let nextCurrentDay = state.currentDay;
+        let nextSelectedDay = state.selectedDay;
 
         if (dayNumber && dayNumber >= 1 && dayNumber <= 14) {
           const existing = nextCompletedDaySteps[dayNumber] ?? [];
@@ -159,6 +197,7 @@ export const useProgressStore = create<ProgressState>()(
             nextCompletedDays = [...nextCompletedDays, dayNumber].sort((a, b) => a - b);
             if (dayNumber >= nextCurrentDay && dayNumber < 14) {
               nextCurrentDay = dayNumber + 1;
+              nextSelectedDay = nextCurrentDay;
             }
           }
         }
@@ -180,6 +219,7 @@ export const useProgressStore = create<ProgressState>()(
         };
 
         set({
+          hasCompletedOnboarding: true,
           streak: nextStreak,
           lastPracticeDate: today,
           totalPracticeSec: state.totalPracticeSec + addedSec,
@@ -189,15 +229,70 @@ export const useProgressStore = create<ProgressState>()(
           completedDaySteps: nextCompletedDaySteps,
           completedDays: nextCompletedDays,
           currentDay: nextCurrentDay,
+          selectedDay: nextSelectedDay,
           history: [entry, ...state.history].slice(0, 120),
         });
+        void saveProgressBackup(extractPersistableData(get()) as unknown as Record<string, unknown>);
       },
 
-      resetProgress: () =>
-        set({
+      hydrateFromBackup: async () => {
+        const current = get();
+        // If localStorage already has progress, ensure IndexedDB backup is also up-to-date
+        if (current.hasCompletedOnboarding || current.history.length > 0 || current.baseline) {
+          void saveProgressBackup(extractPersistableData(current) as unknown as Record<string, unknown>);
+          return;
+        }
+        // Otherwise recover from IndexedDB backup if localStorage was cleared
+        const backup = await loadProgressBackup();
+        if (backup && (backup.hasCompletedOnboarding || (Array.isArray(backup.history) && backup.history.length > 0))) {
+          set({
+            ...initialData,
+            ...(backup as Partial<ProgressData>),
+          });
+        }
+      },
+
+      exportProgressJson: () => {
+        const data = extractPersistableData(get());
+        return JSON.stringify(
+          {
+            app: 'thanham-studio',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data,
+          },
+          null,
+          2
+        );
+      },
+
+      importProgressJson: (rawJson: string) => {
+        try {
+          const parsed = JSON.parse(rawJson) as { app?: string; data?: Partial<ProgressData> };
+          if (!parsed || parsed.app !== 'thanham-studio' || !parsed.data) {
+            return false;
+          }
+          const merged: ProgressData = {
+            ...initialData,
+            ...parsed.data,
+            hasCompletedOnboarding: true,
+          };
+          set(merged);
+          void saveProgressBackup(merged as unknown as Record<string, unknown>);
+          return true;
+        } catch {
+          return false;
+        }
+      },
+
+      resetProgress: () => {
+        const resetData = {
           ...initialData,
           todayPracticeDate: getTodayDateKey(),
-        }),
+        };
+        set(resetData);
+        void saveProgressBackup(resetData as unknown as Record<string, unknown>);
+      },
     }),
     {
       name: 'thanham-studio-progress-v1',

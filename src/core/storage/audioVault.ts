@@ -7,11 +7,17 @@ interface VoiceVaultDB extends DBSchema {
     value: SavedRecording;
     indexes: { 'by-date': string };
   };
+  app_state: {
+    key: string;
+    value: Record<string, unknown>;
+  };
 }
 
 const DB_NAME = 'thanham-studio-vault';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = 'recordings';
+const STATE_STORE_NAME = 'app_state';
+const PROGRESS_BACKUP_KEY = 'progress_v1';
 
 let dbPromise: Promise<IDBPDatabase<VoiceVaultDB>> | null = null;
 
@@ -23,10 +29,31 @@ function getDb(): Promise<IDBPDatabase<VoiceVaultDB>> {
           const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
           store.createIndex('by-date', 'createdAt');
         }
+        if (!db.objectStoreNames.contains(STATE_STORE_NAME)) {
+          db.createObjectStore(STATE_STORE_NAME);
+        }
       },
     });
   }
   return dbPromise;
+}
+
+export async function saveProgressBackup(data: Record<string, unknown>): Promise<void> {
+  try {
+    const db = await getDb();
+    await db.put(STATE_STORE_NAME, data, PROGRESS_BACKUP_KEY);
+  } catch {
+    // Ignore in restricted environments
+  }
+}
+
+export async function loadProgressBackup(): Promise<Record<string, unknown> | undefined> {
+  try {
+    const db = await getDb();
+    return await db.get(STATE_STORE_NAME, PROGRESS_BACKUP_KEY);
+  } catch {
+    return undefined;
+  }
 }
 
 export async function saveRecording(recording: SavedRecording): Promise<void> {
